@@ -189,6 +189,28 @@
       "category": "Utilities & Tools",
       "checksum": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c",
       "icon_key": "ps5debug-ng"
+    },
+    {
+      "id": "leonida-autoloader",
+      "name": "Leonida Autoloader",
+      "filename": "LeonidaAutoload.elf",
+      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.1.0-autoload.1/LeonidaAutoload.elf",
+      "source": "https://github.com/tojala1998/OpenLeonidaLoader/releases",
+      "version": "v0.1.0-autoload.1",
+      "category": "Utilities & Tools",
+      "checksum": "fac5caa464af4eb7acfa41b57dd3a38e4ba2e3395e4c33f401f8f3687d77d840",
+      "icon_key": "leonida-autoloader"
+    },
+    {
+      "id": "vi-patch-leonida",
+      "name": "VI-Patch for Leonida",
+      "filename": "vi-patch.elf",
+      "url": "https://github.com/tojala1998/VI-Patch-Leonida/releases/download/v1.6-leonida-circle.1/vi-patch.elf",
+      "source": "https://github.com/tojala1998/VI-Patch-Leonida/releases",
+      "version": "v1.6-leonida-circle.1",
+      "category": "Utilities & Tools",
+      "checksum": "ab750a67d5d7177ad6a474ce2b892b35f953a60103e7deac57a6e689a3c2d8e5",
+      "icon_key": "vi-patch-leonida"
     }
   ]
 }
