@@ -1,5 +1,5 @@
 
-"""Refresh a Payload Manager catalog from a fixed list of publisher releases."""
+"""Refresh a Payload Manager catalog, including experimental releases."""
 
 import hashlib
 import json
@@ -11,24 +11,27 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
+# Allow versioned filenames with alpha, beta, RC, and test suffixes.
+ASSET_VERSION = r"\d+(?:\.\d+)*(?:[-_.]?[a-z][a-z0-9._-]*)?"
+
 APPS = [
-    ("prefbar", "PrefBar", "github.com/X1NONs/PrefBar", r"PrefBar[_-]v[\d.]+\.elf"),
+    ("prefbar", "PrefBar", "github.com/X1NONs/PrefBar", rf"PrefBar[_-]v{ASSET_VERSION}\.elf"),
     ("klogsrv", "klogsrv", "github.com/ps5-payload-dev/klogsrv", r"klogsrv-ps5\.elf"),
     ("nanodns", "nanoDNS", "github.com/drakmor/nanoDNS", r"nanodns\.elf"),
-    ("welcomehubactivator", "WelcomeHubActivator", "github.com/ghost1372/WelcomeHubActivator", r"WelcomeHubActivator-v[\d.]+\.elf"),
+    ("welcomehubactivator", "WelcomeHubActivator", "github.com/ghost1372/WelcomeHubActivator", rf"WelcomeHubActivator-v{ASSET_VERSION}\.elf"),
     ("ps5-date-time-sync", "PS5 Date & Time Sync", "github.com/kerrdec97/ps5-date-time-sync", r"ps5-date-time-sync\.elf"),
-    ("ps5upload", "PS5Upload", "github.com/phantomptr/ps5upload", r"ps5upload-[\d.]+\.elf"),
-    ("playtime", "PlayTime", "github.com/ghost1372/PlayTime", r"PlayTime-v[\d.]+\.elf"),
+    ("ps5upload", "PS5Upload", "github.com/phantomptr/ps5upload", rf"ps5upload-{ASSET_VERSION}\.elf"),
+    ("playtime", "PlayTime", "github.com/ghost1372/PlayTime", rf"PlayTime-v{ASSET_VERSION}\.elf"),
     ("ps5-tabshifter", "TabShifter", "github.com/xvvulcanvx/PS5-TabShifter", r"TabShifter\.elf"),
     ("ftpsrv", "ftpsrv", "github.com/ps5-payload-dev/ftpsrv", r"ftpsrv-ps5\.elf"),
     ("garlic-savemgr", "Garlic Save Manager", "github.com/earthonion/garlic-savemgr", r"garlic-savemgr\.elf"),
-    ("ps5-disk-space-analyzer", "PS5 Disk Space Analyzer", "github.com/igorwojda/ps5-disk-space-analyzer", r"disk-space-analyzer-v[\d.]+\.elf"),
-    ("ps5-dump-forge", "PS5 Dump Forge", "github.com/quer3q/ps5-dump-forge", r"ps5-dump-forge-[\d.]+-ps5\.elf"),
+    ("ps5-disk-space-analyzer", "PS5 Disk Space Analyzer", "github.com/igorwojda/ps5-disk-space-analyzer", rf"disk-space-analyzer-v{ASSET_VERSION}\.elf"),
+    ("ps5-dump-forge", "PS5 Dump Forge", "github.com/quer3q/ps5-dump-forge", rf"ps5-dump-forge-{ASSET_VERSION}-ps5\.elf"),
     ("neoenabler", "NeoEnabler", "github.com/gasb07/NeoEnabler", r"neo-manager\.elf"),
-    ("shadowmountplus", "ShadowMountPlus", "github.com/drakmor/ShadowMountPlus", r"shadowmountplus\.elf"),
+    ("shadowmountplus", "ShadowMountPlus", "github.com/drakmor/shadowMountPlus", r"shadowmountplus\.elf"),
     ("kstuff-ng", "Kstuff-NG", "github.com/EchoStretch/kstuff-ng", r"kstuff\.elf"),
     ("ps-patch-system", "PS Patch System", "github.com/illusionyy/ps-patch-system", r"patch-bundle-loader-prospero\.elf"),
-    ("ps5debug-ng", "PS5Debug-NG", "github.com/Pharaoh2k/ps5debug-NG", r"ps5debug-NG_v[\d.]+\.elf"),
+    ("ps5debug-ng", "PS5Debug-NG", "github.com/Pharaoh2k/ps5debug-NG", rf"ps5debug-NG_v{ASSET_VERSION}\.elf"),
 ]
 
 CATALOG = Path(__file__).with_name("payloads.json")
@@ -54,12 +57,17 @@ def fetch(url, github_api=False):
 
 
 def version_key(tag):
-    """Normalize dotted versions, beta versions, and numeric build IDs."""
+    """Normalize stable, experimental, and numeric build versions."""
 
     tag = tag.strip().lower()
 
     match = re.fullmatch(
-        r"v?(\d+(?:\.\d+)*)(?:[-_.]?(alpha|a|beta|b|rc)[-_.]?(\d*))?",
+        r"v?(\d+(?:\.\d+)*)"
+        r"(?:[-_.]?"
+        r"(experimental|nightly|canary|preview|alpha|beta|test|dev|pre|rc|a|b)"
+        r"[-_.]?(\d*)"
+        r"([a-z]*))?"
+        r"(?:\+[a-z0-9.-]+)?",
         tag,
     )
 
@@ -68,27 +76,116 @@ def version_key(tag):
 
     numbers = list(map(int, match.group(1).split(".")))
 
-    # Treat versions such as 1.0 and 1.0.0 as equivalent.
     while len(numbers) > 1 and numbers[-1] == 0:
         numbers.pop()
 
     stage = match.group(2)
     stage_number = int(match.group(3) or 0)
+    stage_suffix = match.group(4) or ""
 
     stage_order = {
-        "alpha": 0,
-        "a": 0,
-        "beta": 1,
-        "b": 1,
-        "rc": 2,
-        None: 3,
+        "dev": 0,
+        "nightly": 0,
+        "canary": 0,
+        "experimental": 0,
+        "test": 0,
+        "alpha": 1,
+        "a": 1,
+        "preview": 2,
+        "pre": 2,
+        "beta": 2,
+        "b": 2,
+        "rc": 3,
+        None: 4,
     }
 
     return (
         tuple(numbers),
         stage_order[stage],
         stage_number,
+        stage_suffix,
     )
+
+
+def select_release(api, path, pattern, slug, github_api):
+    """Find the highest published version with a matching asset."""
+
+    candidates = []
+    page = 1
+
+    while True:
+        with fetch(
+            f"{api}/{path}/releases?per_page=100&page={page}",
+            github_api,
+        ) as response:
+            releases = json.load(response)
+
+        if not isinstance(releases, list):
+            raise ValueError(
+                f"{slug}: unexpected releases response"
+            )
+
+        if not releases:
+            break
+
+        for release in releases:
+
+            # Include prereleases, but never unpublished drafts.
+            if release.get("draft"):
+                continue
+
+            tag = release.get("tag_name", "")
+
+            assets = [
+                item
+                for item in release.get("assets", [])
+                if re.fullmatch(pattern, item["name"], re.I)
+            ]
+
+            if not assets:
+                continue
+
+            try:
+                version = version_key(tag)
+            except ValueError:
+                print(
+                    f"[SKIPPED] {slug}: unsupported tag {tag}",
+                    file=sys.stderr,
+                )
+                continue
+
+            candidates.append(
+                (
+                    version,
+                    release.get("published_at") or "",
+                    release.get("id", 0),
+                    release,
+                    assets,
+                )
+            )
+
+        if len(releases) < 100:
+            break
+
+        page += 1
+
+    if not candidates:
+        raise ValueError(
+            f"{slug}: no compatible published release found"
+        )
+
+    _, _, _, release, assets = max(
+        candidates,
+        key=lambda item: (item[0], item[1], item[2]),
+    )
+
+    if len(assets) != 1:
+        raise ValueError(
+            f"{slug}: expected one matching PS5 asset "
+            f"in {release['tag_name']}, got {len(assets)}"
+        )
+
+    return release, assets[0]
 
 
 def refresh(app, previous):
@@ -103,36 +200,17 @@ def refresh(app, previous):
         else f"https://{host}/api/v1/repos"
     )
 
-    with fetch(
-        f"{api}/{path}/releases/latest",
+    release, asset = select_release(
+        api,
+        path,
+        pattern,
+        slug,
         github_api,
-    ) as response:
-        release = json.load(response)
+    )
 
     tag = release["tag_name"]
-
-    # Exclude drafts and releases explicitly marked as prereleases.
-    if release.get("draft") or release.get("prerelease"):
-        raise ValueError(
-            f"{slug}: release {tag} is a draft or prerelease"
-        )
-
-    # Accept dotted versions, beta-suffixed tags, and numeric build IDs.
     version = version_key(tag)
 
-    assets = [
-        item
-        for item in release["assets"]
-        if re.fullmatch(pattern, item["name"], re.I)
-    ]
-
-    if len(assets) != 1:
-        raise ValueError(
-            f"{slug}: expected one matching PS5 asset, "
-            f"got {len(assets)}"
-        )
-
-    asset = assets[0]
     url = asset["browser_download_url"]
     parsed = urlsplit(url)
 
@@ -147,13 +225,14 @@ def refresh(app, previous):
             f"{slug}: unexpected release download URL"
         )
 
-    # Prefer the publisher's GitHub SHA-256 asset digest.
+    # Prefer GitHub's published SHA-256 asset digest.
     digest = asset.get("digest") or ""
 
     if re.fullmatch(r"sha256:[a-fA-F0-9]{64}", digest):
         checksum = digest.split(":", 1)[1].lower()
+
     else:
-        # Download and calculate SHA-256 if no digest is available.
+        # Calculate the checksum if GitHub has no digest.
         sha256 = hashlib.sha256()
 
         with fetch(url) as response:
@@ -184,6 +263,9 @@ def refresh(app, previous):
                 f"{slug}: published asset changed "
                 f"without a version bump"
             )
+
+    if release.get("prerelease"):
+        print(f"[PRERELEASE] {slug}: {tag}")
 
     return {
         "id": slug,
@@ -218,7 +300,8 @@ def main():
     unchanged = 0
     failed = 0
 
-    print(f"Checking {len(APPS)} payloads...\n")
+    print(f"Checking {len(APPS)} payloads...")
+    print("Prereleases and experimental builds enabled.\n")
 
     for app in APPS:
         slug = app[0]
@@ -260,14 +343,11 @@ def main():
             )
 
             if old_entry is None:
-                # Never publish an incomplete catalog when
-                # a new payload cannot be retrieved.
                 raise RuntimeError(
                     f"{slug}: no existing catalog entry "
                     f"available; catalog left unchanged"
                 ) from error
 
-            # Preserve the existing entry if refresh fails.
             entry = dict(old_entry)
 
             print(
@@ -275,7 +355,6 @@ def main():
                 f"{entry['version']}"
             )
 
-        # Keep icon references synchronized with icons.json.
         if entry["id"] in icons:
             entry["icon_key"] = entry["id"]
         else:
@@ -291,19 +370,20 @@ def main():
 
     output_text = json.dumps(output, indent=2) + "\n"
 
-    # Avoid rewriting the catalog when nothing has changed.
     if (
         CATALOG.exists()
         and CATALOG.read_text(encoding="utf-8") == output_text
     ):
         print("\nCatalog is already up to date.")
+
     else:
-        # Atomically replace the catalog only after processing.
         candidate = CATALOG.with_suffix(".tmp")
+
         candidate.write_text(
             output_text,
             encoding="utf-8",
         )
+
         candidate.replace(CATALOG)
 
         print("\nCatalog saved successfully.")
