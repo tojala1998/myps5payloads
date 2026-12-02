@@ -10,4 +10,4 @@ The catalog links to the publishers' stable release files. GitHub Actions checks
 
 Payload Manager tracks the source used to install each copy. Install a catalog copy once to receive updates from this source. Updating the catalog itself does not install or start anything on the console.
 
-The dashboard inventory also includes Garlic Save Manager, ps5debug-NG, ps-patch-system, kstuff-ng, ShadowMountPlus, PS5 Dump Forge, neo manager, VI Patch L3+Circle, LeonidaAutoload, and gtav menu daemon. Those entries are outside the automatic feed. The Garlic Save Manager release download returned HTTP 403 during validation. The local builds have no upstream release feed for these exact copies.
+The dashboard inventory also includes ps5debug-NG, ps-patch-system, kstuff-ng, ShadowMountPlus, PS5 Dump Forge, neo manager, VI Patch L3+Circle, LeonidaAutoload, and gtav menu daemon. Those entries are outside the automatic feed.

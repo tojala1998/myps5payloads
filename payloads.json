@@ -90,6 +90,16 @@
       "version": "v0.22",
       "category": "Utilities & Tools",
       "checksum": "41148c2c1cad1ea9e7cfde03e389fa918e3338e896d06167346de09adbdc8757"
+    },
+    {
+      "id": "garlic-savemgr",
+      "name": "Garlic Save Manager",
+      "filename": "garlic-savemgr.elf",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.2/garlic-savemgr.elf",
+      "source": "https://github.com/earthonion/garlic-savemgr/releases",
+      "version": "v2.0.2",
+      "category": "Utilities & Tools",
+      "checksum": "b1d8c2b4f8f3f97273a774e4efeda32273ede6217de1be171c816224b98ac277"
     }
   ]
 }
