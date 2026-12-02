@@ -110,6 +110,16 @@
       "version": "v1.5.0",
       "category": "Utilities & Tools",
       "checksum": "598f4c36eba6e45340aca3f4e86be3874f40b8c79a2452946ee85b3e476c295b"
+    },
+    {
+      "id": "ps5-dump-forge",
+      "name": "PS5 Dump Forge",
+      "filename": "ps5-dump-forge-0.6.1-ps5.elf",
+      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.6.1/ps5-dump-forge-0.6.1-ps5.elf",
+      "source": "https://github.com/quer3q/ps5-dump-forge/releases",
+      "version": "v0.6.1",
+      "category": "Utilities & Tools",
+      "checksum": "58de06dfbdc47d31b5b920431fb81505a25776acb35f6276cd3f2b43a5385bac"
     }
   ]
 }
