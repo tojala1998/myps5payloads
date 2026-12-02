@@ -1,3 +1,4 @@
+
 {
   "name": "My PS5 Utilities",
   "icons_url": "icons.json",
@@ -133,7 +134,7 @@
       "category": "Utilities & Tools",
       "checksum": "58de06dfbdc47d31b5b920431fb81505a25776acb35f6276cd3f2b43a5385bac",
       "icon_key": "ps5-dump-forge"
-    }
+    },
     {
       "id": "neoenabler",
       "name": "NeoEnabler",
@@ -188,6 +189,6 @@
       "category": "Utilities & Tools",
       "checksum": "f1e78d611ac432a495815a7ef7cd88f5dd9bcb60e229974acbf1d6eb4531fb4c",
       "icon_key": "ps5debug-ng"
-    },
+    }
   ]
 }
