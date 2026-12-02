@@ -22,6 +22,11 @@ APPS = [
     ("garlic-savemgr", "Garlic Save Manager", "github.com/earthonion/garlic-savemgr", r"garlic-savemgr\.elf"),
     ("ps5-disk-space-analyzer", "PS5 Disk Space Analyzer", "github.com/igorwojda/ps5-disk-space-analyzer", r"disk-space-analyzer-v[\d.]+\.elf"),
     ("ps5-dump-forge", "PS5 Dump Forge", "github.com/quer3q/ps5-dump-forge", r"ps5-dump-forge-[\d.]+-ps5\.elf"),
+    ("ps5debug-NG", "ps5debug-NG", "github.com/Pharaoh2k/ps5debug-NG", r"ps5debug-NG_v[\d.]+\.elf"),
+    ("ps-patch-system", "ps-patch-system", "github.com/illusionyy/ps-patch-system", r"patch-bundle-loader-prospero\.elf"),
+    ("kstuff-ng", "kstuff-ng", "github.com/EchoStretch/kstuff-ng", r"kstuff\.elf"),
+    ("ShadowMountPlus", "ShadowMountPlus", "github.com/drakmor/ShadowMountPlus", r"shadowmountplus\.elf"),
+    ("NeoEnabler", "NeoEnabler", "github.com/gasb07/NeoEnabler", r"neo-manager\.elf"),
 ]
 CATALOG = Path(__file__).with_name("payloads.json")
 ICONS = CATALOG.with_name("icons.json")
