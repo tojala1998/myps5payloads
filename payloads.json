@@ -1,5 +1,6 @@
 {
   "name": "My PS5 Utilities",
+  "icons_url": "icons.json",
   "payloads": [
     {
       "id": "prefbar",
@@ -9,7 +10,8 @@
       "source": "https://github.com/X1NONs/PrefBar/releases",
       "version": "v0.3.1",
       "category": "Utilities & Tools",
-      "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134"
+      "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
+      "icon_key": "prefbar"
     },
     {
       "id": "klogsrv",
@@ -19,7 +21,8 @@
       "source": "https://github.com/ps5-payload-dev/klogsrv/releases",
       "version": "v0.9",
       "category": "Utilities & Tools",
-      "checksum": "e828ec144231f81547cb58bc7d2c396fa984be0c2295f31364b58017816dcceb"
+      "checksum": "e828ec144231f81547cb58bc7d2c396fa984be0c2295f31364b58017816dcceb",
+      "icon_key": "klogsrv"
     },
     {
       "id": "nanodns",
@@ -29,7 +32,8 @@
       "source": "https://github.com/drakmor/nanoDNS/releases",
       "version": "0.4",
       "category": "Utilities & Tools",
-      "checksum": "fcfb7d47c3b295560ea1603dc015f7c4950353ef0faca16428bd425680ef1fc5"
+      "checksum": "fcfb7d47c3b295560ea1603dc015f7c4950353ef0faca16428bd425680ef1fc5",
+      "icon_key": "nanodns"
     },
     {
       "id": "welcomehubactivator",
@@ -39,7 +43,8 @@
       "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
       "version": "v1.2.0",
       "category": "Utilities & Tools",
-      "checksum": "f989cc412ef782a01f394fe80cf8fc237970884ba90ce4fe4baac165c0b5a2a6"
+      "checksum": "f989cc412ef782a01f394fe80cf8fc237970884ba90ce4fe4baac165c0b5a2a6",
+      "icon_key": "welcomehubactivator"
     },
     {
       "id": "ps5-date-time-sync",
@@ -49,7 +54,8 @@
       "source": "https://github.com/kerrdec97/ps5-date-time-sync/releases",
       "version": "v1.0.0",
       "category": "Utilities & Tools",
-      "checksum": "91806229803845930b2173174e1afeadf509e4c171f6396788f929558fad6849"
+      "checksum": "91806229803845930b2173174e1afeadf509e4c171f6396788f929558fad6849",
+      "icon_key": "ps5-date-time-sync"
     },
     {
       "id": "ps5upload",
@@ -59,7 +65,8 @@
       "source": "https://github.com/phantomptr/ps5upload/releases",
       "version": "v13.0.20",
       "category": "Utilities & Tools",
-      "checksum": "17f5f2f439c4590dc16b28c51341f553c98e281dfb4afedbc4fea383b9279b1f"
+      "checksum": "17f5f2f439c4590dc16b28c51341f553c98e281dfb4afedbc4fea383b9279b1f",
+      "icon_key": "ps5upload"
     },
     {
       "id": "playtime",
@@ -69,7 +76,8 @@
       "source": "https://github.com/ghost1372/PlayTime/releases",
       "version": "v1.0.0",
       "category": "Utilities & Tools",
-      "checksum": "69cc6df2296c9a1fe5f9099700f362e99ca56c5da38496c0b27ceab2beb4d4d5"
+      "checksum": "69cc6df2296c9a1fe5f9099700f362e99ca56c5da38496c0b27ceab2beb4d4d5",
+      "icon_key": "playtime"
     },
     {
       "id": "ps5-tabshifter",
@@ -79,7 +87,8 @@
       "source": "https://github.com/xvvulcanvx/PS5-TabShifter/releases",
       "version": "v1.4.0",
       "category": "Utilities & Tools",
-      "checksum": "f687372160a2ae564b2c401c5378fa5ae0902e9815f2f13fc6a07b9c34c1630f"
+      "checksum": "f687372160a2ae564b2c401c5378fa5ae0902e9815f2f13fc6a07b9c34c1630f",
+      "icon_key": "ps5-tabshifter"
     },
     {
       "id": "ftpsrv",
@@ -89,7 +98,8 @@
       "source": "https://github.com/ps5-payload-dev/ftpsrv/releases",
       "version": "v0.22",
       "category": "Utilities & Tools",
-      "checksum": "41148c2c1cad1ea9e7cfde03e389fa918e3338e896d06167346de09adbdc8757"
+      "checksum": "41148c2c1cad1ea9e7cfde03e389fa918e3338e896d06167346de09adbdc8757",
+      "icon_key": "ftpsrv"
     },
     {
       "id": "garlic-savemgr",
@@ -99,7 +109,8 @@
       "source": "https://github.com/earthonion/garlic-savemgr/releases",
       "version": "v2.0.2",
       "category": "Utilities & Tools",
-      "checksum": "b1d8c2b4f8f3f97273a774e4efeda32273ede6217de1be171c816224b98ac277"
+      "checksum": "b1d8c2b4f8f3f97273a774e4efeda32273ede6217de1be171c816224b98ac277",
+      "icon_key": "garlic-savemgr"
     },
     {
       "id": "ps5-disk-space-analyzer",
@@ -109,7 +120,8 @@
       "source": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases",
       "version": "v1.5.0",
       "category": "Utilities & Tools",
-      "checksum": "598f4c36eba6e45340aca3f4e86be3874f40b8c79a2452946ee85b3e476c295b"
+      "checksum": "598f4c36eba6e45340aca3f4e86be3874f40b8c79a2452946ee85b3e476c295b",
+      "icon_key": "ps5-disk-space-analyzer"
     },
     {
       "id": "ps5-dump-forge",
@@ -119,7 +131,8 @@
       "source": "https://github.com/quer3q/ps5-dump-forge/releases",
       "version": "v0.6.1",
       "category": "Utilities & Tools",
-      "checksum": "58de06dfbdc47d31b5b920431fb81505a25776acb35f6276cd3f2b43a5385bac"
+      "checksum": "58de06dfbdc47d31b5b920431fb81505a25776acb35f6276cd3f2b43a5385bac",
+      "icon_key": "ps5-dump-forge"
     }
   ]
 }

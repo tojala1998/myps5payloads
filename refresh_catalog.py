@@ -24,6 +24,7 @@ APPS = [
     ("ps5-dump-forge", "PS5 Dump Forge", "github.com/quer3q/ps5-dump-forge", r"ps5-dump-forge-[\d.]+-ps5\.elf"),
 ]
 CATALOG = Path(__file__).with_name("payloads.json")
+ICONS = CATALOG.with_name("icons.json")
 
 
 def fetch(url, github_api=False):
@@ -80,7 +81,11 @@ def main():
     existing = json.loads(CATALOG.read_text(encoding="utf-8")) if CATALOG.exists() else {}
     previous = {entry["id"]: entry for entry in existing.get("payloads", [])}
     payloads = [refresh(app, previous.get(app[0])) for app in APPS]
-    output = {"name": "My PS5 Utilities", "payloads": payloads}
+    icons = json.loads(ICONS.read_text(encoding="utf-8"))["icons"]
+    for entry in payloads:
+        if entry["id"] in icons:
+            entry["icon_key"] = entry["id"]
+    output = {"name": "My PS5 Utilities", "icons_url": ICONS.name, "payloads": payloads}
     candidate = CATALOG.with_suffix(".tmp")
     candidate.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     candidate.replace(CATALOG)
