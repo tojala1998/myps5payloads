@@ -20,6 +20,7 @@ APPS = [
     ("ps5-tabshifter", "TabShifter", "github.com/xvvulcanvx/PS5-TabShifter", r"TabShifter\.elf"),
     ("ftpsrv", "ftpsrv", "github.com/ps5-payload-dev/ftpsrv", r"ftpsrv-ps5\.elf"),
     ("garlic-savemgr", "Garlic Save Manager", "github.com/earthonion/garlic-savemgr", r"garlic-savemgr\.elf"),
+    ("ps5-disk-space-analyzer", "PS5 Disk Space Analyzer", "github.com/igorwojda/ps5-disk-space-analyzer", r"disk-space-analyzer-v[\d.]+\.elf"),
 ]
 CATALOG = Path(__file__).with_name("payloads.json")
 

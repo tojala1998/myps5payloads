@@ -100,6 +100,16 @@
       "version": "v2.0.2",
       "category": "Utilities & Tools",
       "checksum": "b1d8c2b4f8f3f97273a774e4efeda32273ede6217de1be171c816224b98ac277"
+    },
+    {
+      "id": "ps5-disk-space-analyzer",
+      "name": "PS5 Disk Space Analyzer",
+      "filename": "disk-space-analyzer-v1.5.0.elf",
+      "url": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases/download/v1.5.0/disk-space-analyzer-v1.5.0.elf",
+      "source": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases",
+      "version": "v1.5.0",
+      "category": "Utilities & Tools",
+      "checksum": "598f4c36eba6e45340aca3f4e86be3874f40b8c79a2452946ee85b3e476c295b"
     }
   ]
 }
