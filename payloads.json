@@ -149,11 +149,11 @@
       "id": "shadowmountplus",
       "name": "ShadowMountPlus",
       "filename": "shadowmountplus.elf",
-      "url": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.15-beta/shadowmountplus.elf",
+      "url": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/shadowmountplus.elf",
       "source": "https://github.com/drakmor/shadowMountPlus/releases",
-      "version": "1.15-beta",
+      "version": "1.7beta12",
       "category": "Utilities & Tools",
-      "checksum": "204a3e43f38c37d5e75336d3f4f9c7340a638a035d7af5b402abbf85f58375b8",
+      "checksum": "8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd",
       "icon_key": "shadowmountplus"
     },
     {
