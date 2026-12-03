@@ -1,17 +1,17 @@
 
-"""Refresh a Payload Manager catalog, including experimental releases."""
+"""Refresh a Payload Manager catalog using release publication dates."""
 
 import hashlib
 import json
 import os
 import sys
-from pathlib import Path
 import re
+from datetime import datetime
+from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
-# Allow versioned filenames with alpha, beta, RC, and test suffixes.
 ASSET_VERSION = r"\d+(?:\.\d+)*(?:[-_.]?[a-z][a-z0-9._-]*)?"
 
 APPS = [
@@ -60,63 +60,27 @@ def fetch(url, github_api=False):
     )
 
 
-def version_key(tag):
-    """Normalize stable, experimental, custom, and numeric build versions."""
+def publication_key(release):
+    """Sort releases by publication date, then release ID."""
 
-    tag = tag.strip().lower()
+    published = release.get("published_at")
 
-    match = re.fullmatch(
-        r"v?(\d+(?:\.\d+)*)"
-        r"(?:[-_.]?"
-        r"(leonida-circle|autoload|experimental|nightly|canary|preview|alpha|beta|test|dev|pre|rc|a|b)"
-        r"[-_.]?(\d*)"
-        r"([a-z]*))?"
-        r"(?:\+[a-z0-9.-]+)?",
-        tag,
-    )
-
-    if not match:
-        raise ValueError(f"Unsupported version format: {tag}")
-
-    numbers = list(map(int, match.group(1).split(".")))
-
-    while len(numbers) > 1 and numbers[-1] == 0:
-        numbers.pop()
-
-    stage = match.group(2)
-    stage_number = int(match.group(3) or 0)
-    stage_suffix = match.group(4) or ""
-
-    stage_order = {
-        "dev": 0,
-        "nightly": 0,
-        "canary": 0,
-        "experimental": 0,
-        "test": 0,
-        "alpha": 1,
-        "a": 1,
-        "preview": 2,
-        "pre": 2,
-        "beta": 2,
-        "b": 2,
-        "rc": 3,
-        "autoload": 3,
-        "leonida-circle": 3,
-        None: 4,
-    }
+    if not published:
+        raise ValueError("Release has no publication date")
 
     return (
-        tuple(numbers),
-        stage_order[stage],
-        stage_number,
-        stage_suffix,
+        datetime.fromisoformat(
+            published.replace("Z", "+00:00")
+        ),
+        release.get("id", 0),
     )
 
 
-def select_release(api, path, pattern, slug, github_api):
-    """Find the highest published version with a matching asset."""
+def select_release(api, path, pattern, slug, github_api, previous):
+    """Find the newest published release containing the expected asset."""
 
     candidates = []
+    previous_release = None
     page = 1
 
     while True:
@@ -136,11 +100,19 @@ def select_release(api, path, pattern, slug, github_api):
 
         for release in releases:
 
-            # Include prereleases, but never unpublished drafts.
-            if release.get("draft"):
+            # Include all published releases, including prereleases.
+            # Never include unpublished drafts.
+            if release.get("draft") or not release.get("published_at"):
                 continue
 
             tag = release.get("tag_name", "")
+
+            if not tag:
+                continue
+
+            # Locate the existing release for downgrade protection.
+            if previous and tag == previous["version"]:
+                previous_release = release
 
             assets = [
                 item
@@ -151,21 +123,9 @@ def select_release(api, path, pattern, slug, github_api):
             if not assets:
                 continue
 
-            try:
-                version = version_key(tag)
-
-            except ValueError:
-                print(
-                    f"[SKIPPED] {slug}: unsupported tag {tag}",
-                    file=sys.stderr,
-                )
-                continue
-
             candidates.append(
                 (
-                    version,
-                    release.get("published_at") or "",
-                    release.get("id", 0),
+                    publication_key(release),
                     release,
                     assets,
                 )
@@ -181,9 +141,9 @@ def select_release(api, path, pattern, slug, github_api):
             f"{slug}: no compatible published release found"
         )
 
-    _, _, _, release, assets = max(
+    _, release, assets = max(
         candidates,
-        key=lambda item: (item[0], item[1], item[2]),
+        key=lambda item: item[0],
     )
 
     if len(assets) != 1:
@@ -191,6 +151,21 @@ def select_release(api, path, pattern, slug, github_api):
             f"{slug}: expected one matching PS5 asset "
             f"in {release['tag_name']}, got {len(assets)}"
         )
+
+    # Prevent chronological downgrades.
+    if previous:
+
+        if previous_release is None:
+            raise ValueError(
+                f"{slug}: previous release {previous['version']} "
+                f"could not be located; retaining existing entry"
+            )
+
+        if publication_key(release) < publication_key(previous_release):
+            raise ValueError(
+                f"{slug}: selected release is older than "
+                f"the existing release"
+            )
 
     return release, assets[0]
 
@@ -213,10 +188,10 @@ def refresh(app, previous):
         pattern,
         slug,
         github_api,
+        previous,
     )
 
     tag = release["tag_name"]
-    version = version_key(tag)
 
     url = asset["browser_download_url"]
     parsed = urlsplit(url)
@@ -239,7 +214,7 @@ def refresh(app, previous):
         checksum = digest.split(":", 1)[1].lower()
 
     else:
-        # Calculate the checksum if GitHub has no digest.
+        # Calculate SHA-256 if GitHub has no published digest.
         sha256 = hashlib.sha256()
 
         with fetch(url) as response:
@@ -251,24 +226,15 @@ def refresh(app, previous):
 
         checksum = sha256.hexdigest()
 
+    # Reject changed binaries under the same release tag.
     if previous:
-        old_version = version_key(previous["version"])
-
-        # Prevent automatic downgrades.
-        if version < old_version:
-            raise ValueError(
-                f"{slug}: publisher's latest version moved "
-                f"back to {tag}"
-            )
-
-        # Reject changed binaries without a version bump.
         if (
-            version == old_version
+            tag == previous["version"]
             and checksum != previous["checksum"].lower()
         ):
             raise ValueError(
                 f"{slug}: published asset changed "
-                f"without a version bump"
+                f"without a release tag change"
             )
 
     if release.get("prerelease"):
@@ -308,6 +274,7 @@ def main():
     failed = 0
 
     print(f"Checking {len(APPS)} payloads...")
+    print("Release selection: newest publication date.")
     print("Prereleases and experimental builds enabled.\n")
 
     for app in APPS:
@@ -324,9 +291,7 @@ def main():
                     f"{entry['version']}"
                 )
 
-            elif version_key(entry["version"]) != version_key(
-                old_entry["version"]
-            ):
+            elif entry["version"] != old_entry["version"]:
                 updated += 1
                 print(
                     f"[UPDATED] {slug}: "
