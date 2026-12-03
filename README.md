@@ -10,7 +10,7 @@ https://raw.githubusercontent.com/tojala1998/myps5payloads/main/payloads.json
 
 GitHub Actions checks publisher releases daily at **3:00 AM Eastern Time**, including stable, alpha, beta, release candidate, and supported experimental releases.
 
-The catalog prioritizes the highest supported version with a matching payload binary and automatically commits changes.
+The catalog prioritizes the most recently published release with a matching payload binary, regardless of version naming conventions, and automatically commits changes.
 
 Use **Actions → Refresh app catalog → Run workflow** for an immediate check.
 
