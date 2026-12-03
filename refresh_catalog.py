@@ -32,6 +32,8 @@ APPS = [
     ("kstuff-ng", "Kstuff-NG", "github.com/EchoStretch/kstuff-ng", r"kstuff\.elf"),
     ("ps-patch-system", "PS Patch System", "github.com/illusionyy/ps-patch-system", r"patch-bundle-loader-prospero\.elf"),
     ("ps5debug-ng", "PS5Debug-NG", "github.com/Pharaoh2k/ps5debug-NG", rf"ps5debug-NG_v{ASSET_VERSION}\.elf"),
+    ("leonida-autoloader", "Leonida Autoloader", "github.com/tojala1998/OpenLeonidaLoader", r"LeonidaAutoload\.elf"),
+    ("vi-patch-leonida", "VI-Patch for Leonida", "github.com/tojala1998/VI-Patch-Leonida", r"vi-patch\.elf"),
 ]
 
 CATALOG = Path(__file__).with_name("payloads.json")
@@ -57,14 +59,14 @@ def fetch(url, github_api=False):
 
 
 def version_key(tag):
-    """Normalize stable, experimental, and numeric build versions."""
+    """Normalize stable, experimental, custom, and numeric build versions."""
 
     tag = tag.strip().lower()
 
     match = re.fullmatch(
         r"v?(\d+(?:\.\d+)*)"
         r"(?:[-_.]?"
-        r"(experimental|nightly|canary|preview|alpha|beta|test|dev|pre|rc|a|b)"
+        r"(leonida-circle|autoload|experimental|nightly|canary|preview|alpha|beta|test|dev|pre|rc|a|b)"
         r"[-_.]?(\d*)"
         r"([a-z]*))?"
         r"(?:\+[a-z0-9.-]+)?",
@@ -96,6 +98,8 @@ def version_key(tag):
         "beta": 2,
         "b": 2,
         "rc": 3,
+        "autoload": 3,
+        "leonida-circle": 3,
         None: 4,
     }
 
@@ -147,6 +151,7 @@ def select_release(api, path, pattern, slug, github_api):
 
             try:
                 version = version_key(tag)
+
             except ValueError:
                 print(
                     f"[SKIPPED] {slug}: unsupported tag {tag}",
@@ -355,6 +360,7 @@ def main():
                 f"{entry['version']}"
             )
 
+        # Keep icon references synchronized with icons.json.
         if entry["id"] in icons:
             entry["icon_key"] = entry["id"]
         else:
@@ -370,6 +376,7 @@ def main():
 
     output_text = json.dumps(output, indent=2) + "\n"
 
+    # Avoid rewriting the catalog when nothing has changed.
     if (
         CATALOG.exists()
         and CATALOG.read_text(encoding="utf-8") == output_text
@@ -377,6 +384,7 @@ def main():
         print("\nCatalog is already up to date.")
 
     else:
+        # Atomically replace the catalog after processing.
         candidate = CATALOG.with_suffix(".tmp")
 
         candidate.write_text(
