@@ -34,6 +34,8 @@ APPS = [
     ("ps5debug-ng", "PS5Debug-NG", "github.com/Pharaoh2k/ps5debug-NG", rf"ps5debug-NG_v{ASSET_VERSION}\.elf"),
     ("leonida-autoloader", "Leonida Autoloader", "github.com/tojala1998/OpenLeonidaLoader", r"LeonidaAutoload\.elf"),
     ("vi-patch-leonida", "VI-Patch for Leonida", "github.com/tojala1998/VI-Patch-Leonida", r"vi-patch\.elf"),
+    ("ps5-web-browser-fullscreen", "PS5 Web Browser Fullscreen", "github.com/owendswang/ps5-web-browser-fullscreen", rf"web-browser-fullscreen-v{ASSET_VERSION}\.elf"),
+    ("ps5-web-browser-restore", "PS5 Web Browser Restore", "github.com/owendswang/ps5-web-browser-fullscreen", rf"web-browser-restore-v{ASSET_VERSION}\.elf"),
 ]
 
 CATALOG = Path(__file__).with_name("payloads.json")
