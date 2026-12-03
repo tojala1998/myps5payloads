@@ -211,6 +211,28 @@
       "category": "Utilities & Tools",
       "checksum": "ab750a67d5d7177ad6a474ce2b892b35f953a60103e7deac57a6e689a3c2d8e5",
       "icon_key": "vi-patch-leonida"
+    },
+    {
+      "id": "ps5-web-browser-fullscreen",
+      "name": "PS5 Web Browser Fullscreen",
+      "filename": "web-browser-fullscreen-v0.1b.elf",
+      "url": "https://github.com/owendswang/ps5-web-browser-fullscreen/releases/download/v0.1b/web-browser-fullscreen-v0.1b.elf",
+      "source": "https://github.com/owendswang/ps5-web-browser-fullscreen/releases",
+      "version": "v0.1b",
+      "category": "Utilities & Tools",
+      "checksum": "520977607a22ecdf51c8d8b75360486026e0bd8780ded8026c3456fac7997a97",
+      "icon_key": "ps5-web-browser-fullscreen"
+    },
+    {
+      "id": "ps5-web-browser-restore",
+      "name": "PS5 Web Browser Restore",
+      "filename": "web-browser-restore-v0.1b.elf",
+      "url": "https://github.com/owendswang/ps5-web-browser-fullscreen/releases/download/v0.1b/web-browser-restore-v0.1b.elf",
+      "source": "https://github.com/owendswang/ps5-web-browser-fullscreen/releases",
+      "version": "v0.1b",
+      "category": "Utilities & Tools",
+      "checksum": "337035a591c05ee8ffc41a5c94acec1cc9d6dfba266e78af89e503f1e18936a3",
+      "icon_key": "ps5-web-browser-restore"
     }
   ]
 }
