@@ -204,11 +204,11 @@
       "id": "vi-patch-leonida",
       "name": "VI-Patch for Leonida",
       "filename": "vi-patch.elf",
-      "url": "https://github.com/tojala1998/VI-Patch-Leonida/releases/download/v1.9.2/vi-patch.elf",
+      "url": "https://github.com/tojala1998/VI-Patch-Leonida/releases/download/v1.9.3/vi-patch.elf",
       "source": "https://github.com/tojala1998/VI-Patch-Leonida/releases",
-      "version": "v1.9.2",
+      "version": "v1.9.3",
       "category": "Utilities & Tools",
-      "checksum": "842b4ac09900c6c59af46bfd5f005f579ed4efac055c0a27d294d6c8f2bef68e",
+      "checksum": "d8130756898b582cb7d5071a3a7a1e9d16a9f1f654893f5f1f54b0ea6c809fee",
       "icon_key": "vi-patch-leonida"
     },
     {
