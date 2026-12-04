@@ -193,11 +193,11 @@
       "id": "leonida-autoloader",
       "name": "Leonida Autoloader",
       "filename": "LeonidaAutoload.elf",
-      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.1.0-autoload.1/LeonidaAutoload.elf",
+      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.5b/LeonidaAutoload.elf",
       "source": "https://github.com/tojala1998/OpenLeonidaLoader/releases",
-      "version": "v0.1.0-autoload.1",
+      "version": "v0.5b",
       "category": "Utilities & Tools",
-      "checksum": "fac5caa464af4eb7acfa41b57dd3a38e4ba2e3395e4c33f401f8f3687d77d840",
+      "checksum": "7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338",
       "icon_key": "leonida-autoloader"
     },
     {
