@@ -232,6 +232,17 @@
       "category": "Utilities & Tools",
       "checksum": "337035a591c05ee8ffc41a5c94acec1cc9d6dfba266e78af89e503f1e18936a3",
       "icon_key": "ps5-web-browser-restore"
+    },
+    {
+      "id": "ps5-webkit-autoloader",
+      "name": "PS5 WebKit Autoloader",
+      "filename": "webkit-autoloader-installer_v0.8.4.elf",
+      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.8.4/webkit-autoloader-installer_v0.8.4.elf",
+      "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
+      "version": "v0.8.4",
+      "category": "Utilities & Tools",
+      "checksum": "6224b1d4e221b3dcae1f198883ee998f16c824e518112e64189c5d1d376ed8d6",
+      "icon_key": "ps5-webkit-autoloader"
     }
   ]
 }
