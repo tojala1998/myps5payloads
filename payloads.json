@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.10.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.10/ps5upload-13.1.10.elf",
+      "filename": "ps5upload-13.1.13.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.13/ps5upload-13.1.13.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.10",
+      "version": "v13.1.13",
       "category": "Utilities & Tools",
-      "checksum": "6bf0789e619a249e8fdc6af278491859c63810b75bdb391ea5fa8cb622e975ed",
+      "checksum": "03e8486fa9b3ad736d1553d0b5393f75dca20cdf9891d386fee8e773d7021e81",
       "icon_key": "ps5upload"
     },
     {
@@ -193,11 +193,11 @@
       "id": "leonida-autoloader",
       "name": "Leonida Autoloader",
       "filename": "LeonidaAutoload.elf",
-      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.5b/LeonidaAutoload.elf",
+      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.5b-quiet/LeonidaAutoload.elf",
       "source": "https://github.com/tojala1998/OpenLeonidaLoader/releases",
-      "version": "v0.5b",
+      "version": "v0.5b-quiet",
       "category": "Utilities & Tools",
-      "checksum": "7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338",
+      "checksum": "002347b942c39c63f1ef0e488c7351063d13c744351451b6b392a751789d0d83",
       "icon_key": "leonida-autoloader"
     },
     {
@@ -236,12 +236,12 @@
     {
       "id": "ps5-webkit-autoloader",
       "name": "PS5 WebKit Autoloader",
-      "filename": "webkit-autoloader-installer_v0.8.4.elf",
-      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.8.4/webkit-autoloader-installer_v0.8.4.elf",
+      "filename": "webkit-autoloader-installer_v0.9.0.elf",
+      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf",
       "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
-      "version": "v0.8.4",
+      "version": "v0.9.0",
       "category": "Utilities & Tools",
-      "checksum": "6224b1d4e221b3dcae1f198883ee998f16c824e518112e64189c5d1d376ed8d6",
+      "checksum": "64a06c787918d2eb8822545e98a8a187dee3e3a21d5e2485c30512719300fdbe",
       "icon_key": "ps5-webkit-autoloader"
     }
   ]
