@@ -12,12 +12,14 @@ GitHub Actions checks publisher releases daily at **3:00 AM Eastern Time**, incl
 
 The catalog prioritizes the most recently published release with a matching payload binary, regardless of version naming conventions, and automatically commits changes.
 
+Payload Manager decides what counts as an update by comparing version strings, not dates. When a newer release's tag would sort below the version already in the catalog (for example `v0.5b-quiet` after `v0.5b`, where the trailing word reads as a pre-release), the catalog publishes it with its UTC publication time in front, such as `202612072050-v0.5b-quiet`, so Payload Manager still offers it as the update. The tag stays at the end, which is the part shown on payload cards; normal version bumps are published unchanged.
+
 Use **Actions → Refresh app catalog → Run workflow** for an immediate check.
 
 ## Integrity and Reliability
 
 - SHA-256 checksums are obtained from GitHub release metadata or calculated directly from downloaded binaries.
-- Automatic version downgrades are prevented.
+- Automatic version downgrades are prevented. If a publisher deletes the release listed in the catalog, its download link stops working, so the catalog moves to the newest release that remains.
 - Binary changes without a version bump are rejected.
 - Failed payload checks retain their previous catalog entries when available, allowing other payloads to continue updating.
 - Draft releases are excluded.

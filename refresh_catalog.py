@@ -6,9 +6,9 @@ import json
 import os
 import sys
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -77,11 +77,128 @@ def publication_key(release):
     )
 
 
+def version_tokens(version):
+    """Split a version the way Payload Manager does."""
+
+    text = version.strip()
+
+    if text[:1] in ("v", "V"):
+        text = text[1:].strip()
+
+    return re.findall(r"[0-9]+|[A-Za-z]+", text)
+
+
+def compare_versions(a, b):
+    """Port of Payload Manager's update comparison (src/update_rules.c).
+
+    Returns 1 if a is newer, -1 if older, 0 if equal. The last_update
+    tie-breaker is omitted because this catalog does not publish it.
+    """
+
+    if not a and not b:
+        return 0
+    if not a:
+        return -1
+    if not b:
+        return 1
+
+    tokens_a = version_tokens(a)
+    tokens_b = version_tokens(b)
+
+    if not tokens_a and not tokens_b:
+        return 0
+    if not tokens_a:
+        return -1
+    if not tokens_b:
+        return 1
+
+    for index in range(max(len(tokens_a), len(tokens_b))):
+
+        # A trailing number is a sub-version (newer);
+        # trailing letters are a pre-release (older).
+        if index >= len(tokens_a):
+            return -1 if tokens_b[index].isdigit() else 1
+        if index >= len(tokens_b):
+            return 1 if tokens_a[index].isdigit() else -1
+
+        x = tokens_a[index]
+        y = tokens_b[index]
+
+        if x.isdigit() != y.isdigit():
+            return 1 if x.isdigit() else -1
+
+        if x.isdigit():
+            x, y = int(x), int(y)
+        else:
+            x, y = x.lower(), y.lower()
+
+        if x != y:
+            return 1 if x > y else -1
+
+    return 0
+
+
+def release_tag(entry):
+    """Read the release tag from a catalog entry's download URL."""
+
+    path = urlsplit(entry["url"]).path
+    marker = "/releases/download/"
+
+    if marker in path:
+        return unquote(path.split(marker, 1)[1].rsplit("/", 1)[0])
+
+    return entry["version"]
+
+
+def publication_stamp(release):
+    """UTC publication time as YYYYMMDDHHMM."""
+
+    return (
+        publication_key(release)[0]
+        .astimezone(timezone.utc)
+        .strftime("%Y%m%d%H%M")
+    )
+
+
+def catalog_version(slug, tag, release, previous):
+    """Choose a version string Payload Manager will offer as an update.
+
+    The newest published release always wins. Payload Manager compares
+    version strings instead of dates, so a newer release whose tag sorts
+    lower (such as v0.5b-quiet after v0.5b) is published with its UTC
+    publication time in front: 202612072050-v0.5b-quiet. The tag stays at
+    the end, which is the part the dashboard shows on payload cards.
+    """
+
+    if previous is None:
+        return tag
+
+    # Same release as before: keep whatever version it was published under.
+    if tag == release_tag(previous):
+        return previous["version"]
+
+    if compare_versions(tag, previous["version"]) > 0:
+        return tag
+
+    version = f"{publication_stamp(release)}-{tag}"
+
+    # Only reachable when the catalog's release was deleted and an older
+    # one remains: list it so new installs work; installed copies stay put.
+    if compare_versions(version, previous["version"]) <= 0:
+        print(f"[ROLLBACK] {slug}: {previous['version']} -> {version}")
+        return version
+
+    print(f"[ORDERED] {slug}: {tag} published as {version}")
+
+    return version
+
+
 def select_release(api, path, pattern, slug, github_api, previous):
     """Find the newest published release containing the expected asset."""
 
     candidates = []
     previous_release = None
+    previous_tag = release_tag(previous) if previous else None
     page = 1
 
     while True:
@@ -112,7 +229,7 @@ def select_release(api, path, pattern, slug, github_api, previous):
                 continue
 
             # Locate the existing release for downgrade protection.
-            if previous and tag == previous["version"]:
+            if previous and tag == previous_tag:
                 previous_release = release
 
             assets = [
@@ -157,12 +274,15 @@ def select_release(api, path, pattern, slug, github_api, previous):
     if previous:
 
         if previous_release is None:
-            raise ValueError(
-                f"{slug}: previous release {previous['version']} "
-                f"could not be located; retaining existing entry"
+
+            # The publisher deleted the release in the catalog, so its
+            # download link is dead: use the newest release that remains.
+            print(
+                f"[REPLACED] {slug}: previous release "
+                f"{previous_tag} was deleted"
             )
 
-        if publication_key(release) < publication_key(previous_release):
+        elif publication_key(release) < publication_key(previous_release):
             raise ValueError(
                 f"{slug}: selected release is older than "
                 f"the existing release"
@@ -230,7 +350,7 @@ def refresh(app, previous):
     # Reject changed binaries under the same release tag.
     if previous:
         if (
-            tag == previous["version"]
+            tag == release_tag(previous)
             and checksum != previous["checksum"].lower()
         ):
             raise ValueError(
@@ -247,7 +367,7 @@ def refresh(app, previous):
         "filename": asset["name"],
         "url": url,
         "source": f"https://{repo}/releases",
-        "version": tag,
+        "version": catalog_version(slug, tag, release, previous),
         "category": "Utilities & Tools",
         "checksum": checksum,
     }
