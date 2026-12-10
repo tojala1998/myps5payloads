@@ -39,7 +39,15 @@ APPS = [
     ("ps5-webkit-autoloader", "PS5 WebKit Autoloader", "github.com/itsPLK/ps5-webkit-autoloader", rf"webkit-autoloader-installer_v{ASSET_VERSION}\.elf"),
     # Releases also ship nexHEN-PS4.elf and nexHEN-PS4.bin; fullmatch on the name keeps only the PS5 payload.
     ("nexhen", "nexHEN", "github.com/ItsJokerZz/nexHEN", r"nexHEN-PS5\.elf"),
+    ("lgwake", "lgwake", "github.com/tojala1998/ps5-lgwake", r"lgwake\.elf"),
 ]
+
+DESCRIPTIONS = {
+    "lgwake": (
+        "Does nothing by itself: download config.ini from https://github.com/tojala1998/ps5-lgwake/releases, set your TV's IP in it and put it at /data/lgwake/"
+        "config.ini on the PS5. Wakes an LG webOS TV and switches its input when the PS5 resumes from rest mode (no HDMI-CEC; turn HDMI Device Link off)."
+    ),
+}
 
 CATALOG = Path(__file__).with_name("payloads.json")
 ICONS = CATALOG.with_name("icons.json")
@@ -449,6 +457,9 @@ def main():
                 f"[RETAINED] {slug}: "
                 f"{entry['version']}"
             )
+
+        if entry["id"] in DESCRIPTIONS:
+            entry["description"] = DESCRIPTIONS[entry["id"]]
 
         # Keep icon references synchronized with icons.json.
         if entry["id"] in icons:
