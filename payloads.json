@@ -252,7 +252,8 @@
       "source": "https://github.com/ItsJokerZz/nexHEN/releases",
       "version": "v1.05",
       "category": "Utilities & Tools",
-      "checksum": "d4e5c8bcd550c7a7c23605956150e5b265505a59e83fde33406493e01676e7d1"
+      "checksum": "d4e5c8bcd550c7a7c23605956150e5b265505a59e83fde33406493e01676e7d1",
+      "icon_key": "nexhen"
     }
   ]
 }
