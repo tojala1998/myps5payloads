@@ -40,12 +40,17 @@ APPS = [
     # Releases also ship nexHEN-PS4.elf and nexHEN-PS4.bin; fullmatch on the name keeps only the PS5 payload.
     ("nexhen", "nexHEN", "github.com/ItsJokerZz/nexHEN", r"nexHEN-PS5\.elf"),
     ("lgwake", "lgwake", "github.com/tojala1998/ps5-lgwake", r"lgwake\.elf"),
+    ("restwatch", "restwatch", "github.com/tojala1998/ps5-restwatch", r"restwatch\.elf"),
 ]
 
 DESCRIPTIONS = {
     "lgwake": (
         "Does nothing by itself: download config.ini from https://github.com/tojala1998/ps5-lgwake/releases, set your TV's IP in it and put it at /data/lgwake/"
         "config.ini on the PS5. Wakes an LG webOS TV and switches its input when the PS5 resumes from rest mode (no HDMI-CEC; turn HDMI Device Link off)."
+    ),
+    "restwatch": (
+        "Requires klogsrv and ftpsrv running on the PS5. Crash-survivable log for investigating rest-mode crashes: writes the system log, a heartbeat and rest/"
+        "wake gap markers to /data/restwatch with fsync. After a crash, re-jailbreak and pull it with tools/pull_restwatch.py from https://github.com/tojala1998/ps5-restwatch."
     ),
 }
 

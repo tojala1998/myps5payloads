@@ -265,6 +265,17 @@
       "category": "Utilities & Tools",
       "checksum": "9a42cffdb019a7f151e9a2520d741f5f0626371bad9302556e5bdf04f093d37d",
       "description": "Does nothing by itself: download config.ini from https://github.com/tojala1998/ps5-lgwake/releases, set your TV's IP in it and put it at /data/lgwake/config.ini on the PS5. Wakes an LG webOS TV and switches its input when the PS5 resumes from rest mode (no HDMI-CEC; turn HDMI Device Link off)."
+    },
+    {
+      "id": "restwatch",
+      "name": "restwatch",
+      "filename": "restwatch.elf",
+      "url": "https://github.com/tojala1998/ps5-restwatch/releases/download/v1.0.0/restwatch.elf",
+      "source": "https://github.com/tojala1998/ps5-restwatch/releases",
+      "version": "v1.0.0",
+      "category": "Utilities & Tools",
+      "checksum": "c71ed563daae987f7958cd0a561bcd563d3522b6dcc289425ce236f50ee33dd0",
+      "description": "Requires klogsrv and ftpsrv running on the PS5. Crash-survivable log for investigating rest-mode crashes: writes the system log, a heartbeat and rest/wake gap markers to /data/restwatch with fsync. After a crash, re-jailbreak and pull it with tools/pull_restwatch.py from https://github.com/tojala1998/ps5-restwatch."
     }
   ]
 }
