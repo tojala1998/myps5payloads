@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.23.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.23/ps5upload-13.1.23.elf",
+      "filename": "ps5upload-13.1.26.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.26/ps5upload-13.1.26.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.23",
+      "version": "v13.1.26",
       "category": "Utilities & Tools",
-      "checksum": "f599a2449969132ee32eb136e426d5384ce092738c3658ccb30f7916fc52c398",
+      "checksum": "fdfd94e3ce1815476352b66e14280298053fa8e81c89e00716d1a81b6eec4191",
       "icon_key": "ps5upload"
     },
     {
@@ -236,12 +236,12 @@
     {
       "id": "ps5-webkit-autoloader",
       "name": "PS5 WebKit Autoloader",
-      "filename": "webkit-autoloader-installer_v0.9.0.elf",
-      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf",
+      "filename": "webkit-autoloader-installer_v0.9.1-pre-8736bec.elf",
+      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1-pre-8736bec/webkit-autoloader-installer_v0.9.1-pre-8736bec.elf",
       "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
-      "version": "v0.9.0",
+      "version": "v0.9.1-pre-8736bec",
       "category": "Utilities & Tools",
-      "checksum": "64a06c787918d2eb8822545e98a8a187dee3e3a21d5e2485c30512719300fdbe",
+      "checksum": "dc918bc9b14ea11aa04533216d40f81f710b4714aee0bf0fec5540059fbec378",
       "icon_key": "ps5-webkit-autoloader"
     },
     {
