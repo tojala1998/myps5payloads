@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.33.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.33/ps5upload-13.1.33.elf",
+      "filename": "ps5upload-13.1.36.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.36/ps5upload-13.1.36.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.33",
+      "version": "v13.1.36",
       "category": "Utilities & Tools",
-      "checksum": "b778bf6194233ee8ea2e1d6721023d4ae87ac339824940d7e01338a775f5d87f",
+      "checksum": "622718cc2590118669c4d5cf73b2e352eab6b80ad20211f53519f78bfd2ecee3",
       "icon_key": "ps5upload"
     },
     {
@@ -193,11 +193,11 @@
       "id": "leonida-autoloader",
       "name": "Leonida Autoloader",
       "filename": "LeonidaAutoload.elf",
-      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.5b-quiet/LeonidaAutoload.elf",
+      "url": "https://github.com/tojala1998/OpenLeonidaLoader/releases/download/v0.6-quiet/LeonidaAutoload.elf",
       "source": "https://github.com/tojala1998/OpenLeonidaLoader/releases",
-      "version": "202612072050-v0.5b-quiet",
+      "version": "202612131919-v0.6-quiet",
       "category": "Utilities & Tools",
-      "checksum": "002347b942c39c63f1ef0e488c7351063d13c744351451b6b392a751789d0d83",
+      "checksum": "3b268baaed231b00c73e82ee945639f1a1131406281cdb58c1260009819254d6",
       "icon_key": "leonida-autoloader"
     },
     {
@@ -248,11 +248,11 @@
       "id": "nexhen",
       "name": "nexHEN",
       "filename": "nexHEN-PS5.elf",
-      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.05/nexHEN-PS5.elf",
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf",
       "source": "https://github.com/ItsJokerZz/nexHEN/releases",
-      "version": "v1.05",
+      "version": "v1.10",
       "category": "Utilities & Tools",
-      "checksum": "d4e5c8bcd550c7a7c23605956150e5b265505a59e83fde33406493e01676e7d1",
+      "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
       "icon_key": "nexhen"
     },
     {
