@@ -41,9 +41,14 @@ APPS = [
     ("nexhen", "nexHEN", "github.com/ItsJokerZz/nexHEN", r"nexHEN-PS5\.elf"),
     ("lgwake", "lgwake", "github.com/tojala1998/ps5-lgwake", r"lgwake\.elf"),
     ("restwatch", "restwatch", "github.com/tojala1998/ps5-restwatch", r"restwatch\.elf"),
+    ("ps5-discord-ng", "ps5-discord-ng", "github.com/geodox/ps5-discord-ng", r"ps5-discord-ng\.elf"),
 ]
 
 DESCRIPTIONS = {
+    "ps5-discord-ng": (
+        "Discord voice chat (Game Base) and 1080p60 Go Live on PS5 firmware 11.00-13.60, no PSN account needed. Offline-activate and fake-sign-in the PS5 user first, "
+        "or Game Base stays hidden. On first run open http://<ps5-ip>:8099 and sign in with the QR code. Details: https://github.com/geodox/ps5-discord-ng"
+    ),
     "lgwake": (
         "Does nothing by itself: download config.ini from https://github.com/tojala1998/ps5-lgwake/releases, set your TV's IP in it and put it at /data/lgwake/"
         "config.ini on the PS5. Wakes an LG webOS TV and switches its input when the PS5 resumes from rest mode (no HDMI-CEC; turn HDMI Device Link off)."

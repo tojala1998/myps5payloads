@@ -276,6 +276,17 @@
       "category": "Utilities & Tools",
       "checksum": "c71ed563daae987f7958cd0a561bcd563d3522b6dcc289425ce236f50ee33dd0",
       "description": "Requires klogsrv and ftpsrv running on the PS5. Crash-survivable log for investigating rest-mode crashes: writes the system log, a heartbeat and rest/wake gap markers to /data/restwatch with fsync. After a crash, re-jailbreak and pull it with tools/pull_restwatch.py from https://github.com/tojala1998/ps5-restwatch."
+    },
+    {
+      "id": "ps5-discord-ng",
+      "name": "ps5-discord-ng",
+      "filename": "ps5-discord-ng.elf",
+      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/1.0.1/ps5-discord-ng.elf",
+      "source": "https://github.com/geodox/ps5-discord-ng/releases",
+      "version": "1.0.1",
+      "category": "Utilities & Tools",
+      "checksum": "c4267d3e9759748b6437065bef69b9c97c52c4f04c3d08f39dde8597a64a59bc",
+      "description": "Discord voice chat (Game Base) and 1080p60 Go Live on PS5 firmware 11.00-13.60, no PSN account needed. Offline-activate and fake-sign-in the PS5 user first, or Game Base stays hidden. On first run open http://<ps5-ip>:8099 and sign in with the QR code. Details: https://github.com/geodox/ps5-discord-ng"
     }
   ]
 }
