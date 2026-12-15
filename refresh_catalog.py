@@ -42,9 +42,19 @@ APPS = [
     ("lgwake", "lgwake", "github.com/tojala1998/ps5-lgwake", r"lgwake\.elf"),
     ("restwatch", "restwatch", "github.com/tojala1998/ps5-restwatch", r"restwatch\.elf"),
     ("ps5-discord-ng", "ps5-discord-ng", "github.com/geodox/ps5-discord-ng", r"ps5-discord-ng\.elf"),
+    ("ps5-patchdl", "PatchDL", "github.com/knutwurst/ps5-patchdl", rf"patchdl_{ASSET_VERSION}\.elf"),
+    ("hearbridge-ps5", "HearBridge", "github.com/X-F1REBALL-X/HearBridge-PS5", rf"HearBridge-{ASSET_VERSION}\.elf"),
 ]
 
 DESCRIPTIONS = {
+    "ps5-patchdl": (
+        "Downloads and installs official game updates from Sony's servers, controlled from a web page the PS5 serves. After sending it, open the address in the console "
+        "notification (port 12880, for example http://<ps5-ip>:12880/) on a phone or computer. Firmware 1.00-13.60."
+    ),
+    "hearbridge-ps5": (
+        "Plays PS5 game and system audio on Bluetooth headphones, using the console chip or a USB Bluetooth dongle (Realtek RTL8761BU or CSR8510). A dongle is recommended for "
+        "gaming so the controller keeps its own radio. After sending it, open http://<ps5-ip>:6767 or the HearBridge tile and pair your headset in Settings."
+    ),
     "ps5-discord-ng": (
         "Discord voice chat (Game Base) and 1080p60 Go Live on PS5 firmware 11.00-13.60, no PSN account needed. Offline-activate and fake-sign-in the PS5 user first, "
         "or Game Base stays hidden. On first run open http://<ps5-ip>:8099 and sign in with the QR code. Details: https://github.com/geodox/ps5-discord-ng"
