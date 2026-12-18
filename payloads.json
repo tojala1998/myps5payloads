@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.39.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.39/ps5upload-13.1.39.elf",
+      "filename": "ps5upload-13.1.42.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.42/ps5upload-13.1.42.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.39",
+      "version": "v13.1.42",
       "category": "Utilities & Tools",
-      "checksum": "6579c7f0d39c33751804cc71378ae682ab18b04349ce471f19efd8e524a17b94",
+      "checksum": "c093d6782ae4cb35e8c03343389bd10a83bddae0cf727ced110a6478ffa21b31",
       "icon_key": "ps5upload"
     },
     {
@@ -283,11 +283,11 @@
       "id": "ps5-discord-ng",
       "name": "ps5-discord-ng",
       "filename": "ps5-discord-ng.elf",
-      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/1.0.2/ps5-discord-ng.elf",
+      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/1.0.3/ps5-discord-ng.elf",
       "source": "https://github.com/geodox/ps5-discord-ng/releases",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "category": "Utilities & Tools",
-      "checksum": "e5aeeb7e2f1e002667a0fd8bb003bd9250d01f23e516bb89473dda7319176c2b",
+      "checksum": "9745c544206b573013b759794b7eb3eecc419db51b1a3352b644c0f84141e44c",
       "description": "Discord voice chat (Game Base) and 1080p60 Go Live on PS5 firmware 11.00-13.60, no PSN account needed. Offline-activate and fake-sign-in the PS5 user first, or Game Base stays hidden. On first run open http://<ps5-ip>:8099 and sign in with the QR code. Details: https://github.com/geodox/ps5-discord-ng",
       "icon_key": "ps5-discord-ng"
     },
