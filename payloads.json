@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.49.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.49/ps5upload-13.1.49.elf",
+      "filename": "ps5upload-13.1.52.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.52/ps5upload-13.1.52.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.49",
+      "version": "v13.1.52",
       "category": "Utilities & Tools",
-      "checksum": "5fc9427d114fa318340ea83312eb869b2c0f0e332d5234cc40afde9e62526c5f",
+      "checksum": "b74b1db8ea0a1e552be121f445d06a8a377c1fd7f2afd6572154e17b28893d0f",
       "icon_key": "ps5upload"
     },
     {
@@ -294,24 +294,24 @@
     {
       "id": "ps5-patchdl",
       "name": "PatchDL",
-      "filename": "patchdl_0.3.17.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.17/patchdl_0.3.17.elf",
+      "filename": "patchdl_0.3.18.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-      "version": "v0.3.17",
+      "version": "v0.3.18",
       "category": "Utilities & Tools",
-      "checksum": "d231fe2efc0564de7ecc75c0da55c7354ae609b78f862ae1c4d875606b103106",
+      "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
       "description": "Downloads and installs official game updates from Sony's servers, controlled from a web page the PS5 serves. After sending it, open the address in the console notification (port 12880, for example http://<ps5-ip>:12880/) on a phone or computer. Firmware 1.00-13.60.",
       "icon_key": "ps5-patchdl"
     },
     {
       "id": "hearbridge-ps5",
       "name": "HearBridge",
-      "filename": "HearBridge-1.5.0.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.0/HearBridge-1.5.0.elf",
+      "filename": "HearBridge-1.5.1.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.1/HearBridge-1.5.1.elf",
       "source": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases",
-      "version": "v1.5.0",
+      "version": "v1.5.1",
       "category": "Utilities & Tools",
-      "checksum": "a99c94b742378e0abb6d432b7f73adb661d5d0a3e0d8b99b6f39411f7435dccf",
+      "checksum": "ca6255a7c1efbc36faa25841959ed057fa87307df8528357a2862e894b7bdb3d",
       "description": "Plays PS5 game and system audio on Bluetooth headphones, using the console chip or a USB Bluetooth dongle (Realtek RTL8761BU or CSR8510). A dongle is recommended for gaming so the controller keeps its own radio. After sending it, open http://<ps5-ip>:6767 or the HearBridge tile and pair your headset in Settings.",
       "icon_key": "hearbridge-ps5"
     }
