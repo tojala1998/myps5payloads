@@ -38,12 +38,12 @@
     {
       "id": "welcomehubactivator",
       "name": "WelcomeHubActivator",
-      "filename": "WelcomeHubActivator-v1.2.0.elf",
-      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.2.0/WelcomeHubActivator-v1.2.0.elf",
+      "filename": "WelcomeHubActivator-v1.3.0.elf",
+      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf",
       "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
-      "version": "v1.2.0",
+      "version": "v1.3.0",
       "category": "Utilities & Tools",
-      "checksum": "f989cc412ef782a01f394fe80cf8fc237970884ba90ce4fe4baac165c0b5a2a6",
+      "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
       "icon_key": "welcomehubactivator"
     },
     {
@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.55.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.55/ps5upload-13.1.55.elf",
+      "filename": "ps5upload-13.1.56.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.55",
+      "version": "v13.1.56",
       "category": "Utilities & Tools",
-      "checksum": "b82f1dd7fdf88e2e8c79b74491d6b28fd95c1a468814cdcf2f31c5aab57f95bc",
+      "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
       "icon_key": "ps5upload"
     },
     {
@@ -126,12 +126,12 @@
     {
       "id": "ps5-dump-forge",
       "name": "PS5 Dump Forge",
-      "filename": "ps5-dump-forge-0.7.1-ps5.elf",
-      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.1/ps5-dump-forge-0.7.1-ps5.elf",
+      "filename": "ps5-dump-forge-0.7.2-ps5.elf",
+      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf",
       "source": "https://github.com/quer3q/ps5-dump-forge/releases",
-      "version": "v0.7.1",
+      "version": "v0.7.2",
       "category": "Utilities & Tools",
-      "checksum": "c9147264f53b60c573c457e646c23573969280680a481a0cb7dfce1ef904a632",
+      "checksum": "43a309b0bd4494b31333f827d0f9442b49ad756e2beb5dede4d25400394bff14",
       "icon_key": "ps5-dump-forge"
     },
     {
