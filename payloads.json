@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-13.1.56.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.56/ps5upload-13.1.56.elf",
+      "filename": "ps5upload-14.0.1.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.1/ps5upload-14.0.1.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v13.1.56",
+      "version": "v14.0.1",
       "category": "Utilities & Tools",
-      "checksum": "5ae0d798f855227233213d6eade4592f2c466d2173e7b0fcc07e877fd88255e7",
+      "checksum": "25f2c252198eebcd713c2d23c0a9b4ae771e9567c79091ff0fa9872d0fdb5a28",
       "icon_key": "ps5upload"
     },
     {
@@ -149,11 +149,11 @@
       "id": "shadowmountplus",
       "name": "ShadowMountPlus",
       "filename": "shadowmountplus.elf",
-      "url": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/shadowmountplus.elf",
+      "url": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/shadowmountplus.elf",
       "source": "https://github.com/drakmor/shadowMountPlus/releases",
-      "version": "1.7beta12",
+      "version": "1.17beta13b",
       "category": "Utilities & Tools",
-      "checksum": "8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd",
+      "checksum": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
       "icon_key": "shadowmountplus"
     },
     {
@@ -306,12 +306,12 @@
     {
       "id": "hearbridge-ps5",
       "name": "HearBridge",
-      "filename": "HearBridge-1.5.1.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.1/HearBridge-1.5.1.elf",
+      "filename": "HearBridge-1.5.2.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
       "source": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases",
-      "version": "v1.5.1",
+      "version": "v1.5.2",
       "category": "Utilities & Tools",
-      "checksum": "ca6255a7c1efbc36faa25841959ed057fa87307df8528357a2862e894b7bdb3d",
+      "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
       "description": "Plays PS5 game and system audio on Bluetooth headphones, using the console chip or a USB Bluetooth dongle (Realtek RTL8761BU or CSR8510). A dongle is recommended for gaming so the controller keeps its own radio. After sending it, open http://<ps5-ip>:6767 or the HearBridge tile and pair your headset in Settings.",
       "icon_key": "hearbridge-ps5"
     }
