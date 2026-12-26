@@ -5,12 +5,12 @@
     {
       "id": "prefbar",
       "name": "PrefBar",
-      "filename": "Prefbar_V0.4.1.elf",
-      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.1/Prefbar_V0.4.1.elf",
+      "filename": "Prefbar_V0.4.2.elf",
+      "url": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.2/Prefbar_V0.4.2.elf",
       "source": "https://github.com/X1NONs/PrefBar/releases",
-      "version": "v0.4.1",
+      "version": "v0.4.2",
       "category": "Utilities & Tools",
-      "checksum": "a6e53f7d6143bb22941ef72d3e808058bf42e5e9f10b48f4f6d78526f9fa4fcf",
+      "checksum": "14e47720dd657506027e1fc629c6e49107d18dfb5f28d94ee1238106ae6e8b53",
       "icon_key": "prefbar"
     },
     {
@@ -38,12 +38,12 @@
     {
       "id": "welcomehubactivator",
       "name": "WelcomeHubActivator",
-      "filename": "WelcomeHubActivator-v1.3.0.elf",
-      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf",
+      "filename": "WelcomeHubActivator-v1.4.0.elf",
+      "url": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.4.0/WelcomeHubActivator-v1.4.0.elf",
       "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
-      "version": "v1.3.0",
+      "version": "v1.4.0",
       "category": "Utilities & Tools",
-      "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
+      "checksum": "27424ca517d3fa3de37cb54a38e1df406198b0b2b39b5d4be4c23860cc7f6720",
       "icon_key": "welcomehubactivator"
     },
     {
@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-14.0.3.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.3/ps5upload-14.0.3.elf",
+      "filename": "ps5upload-14.0.9.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.9/ps5upload-14.0.9.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v14.0.3",
+      "version": "v14.0.9",
       "category": "Utilities & Tools",
-      "checksum": "1f6d1dfd397e630b9cd92cd0bccad23bac290b509482651b93f513bf435871ee",
+      "checksum": "ecb9af6a035af2d54e524414cc2bb322d3089ec7ff27c51da8a03f59f5430714",
       "icon_key": "ps5upload"
     },
     {
@@ -283,23 +283,23 @@
       "id": "ps5-discord-ng",
       "name": "ps5-discord-ng",
       "filename": "ps5-discord-ng.elf",
-      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/1.0.6/ps5-discord-ng.elf",
+      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/1.0.7/ps5-discord-ng.elf",
       "source": "https://github.com/geodox/ps5-discord-ng/releases",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "category": "Utilities & Tools",
-      "checksum": "dcbefef1e2ab0d99bc210d4ac8d5d380e158815f9d55fc31ded8a9a1cbb20c9b",
+      "checksum": "cb0f4397febb8ce62c679edc7ac8b0e7cf46d8fa81f8fe26655101dcc367fa02",
       "description": "Discord voice chat (Game Base) and 1080p60 Go Live on PS5 firmware 11.00-13.60, no PSN account needed. Offline-activate and fake-sign-in the PS5 user first, or Game Base stays hidden. On first run open http://<ps5-ip>:8099 and sign in with the QR code. Details: https://github.com/geodox/ps5-discord-ng",
       "icon_key": "ps5-discord-ng"
     },
     {
       "id": "ps5-patchdl",
       "name": "PatchDL",
-      "filename": "patchdl_0.3.18.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.18/patchdl_0.3.18.elf",
+      "filename": "patchdl_0.3.19.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-      "version": "v0.3.18",
+      "version": "v0.3.19",
       "category": "Utilities & Tools",
-      "checksum": "e991d715f24ea23949d9684c8de7f08157b9addfe65fdf2725341f41f69eb560",
+      "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
       "description": "Downloads and installs official game updates from Sony's servers, controlled from a web page the PS5 serves. After sending it, open the address in the console notification (port 12880, for example http://<ps5-ip>:12880/) on a phone or computer. Firmware 1.00-13.60.",
       "icon_key": "ps5-patchdl"
     },
