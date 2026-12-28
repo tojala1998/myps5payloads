@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-14.0.11.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.11/ps5upload-14.0.11.elf",
+      "filename": "ps5upload-14.0.14.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.14/ps5upload-14.0.14.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v14.0.11",
+      "version": "v14.0.14",
       "category": "Utilities & Tools",
-      "checksum": "f063c1cc27828f96709243bce369d3c1544353b52f1ad978627dd5fe48f42faa",
+      "checksum": "2427be05dea27187101cb068672e4329243a5bdb6f74814577e0cd1ba2b13e7f",
       "icon_key": "ps5upload"
     },
     {
@@ -105,11 +105,11 @@
       "id": "garlic-savemgr",
       "name": "Garlic Save Manager",
       "filename": "garlic-savemgr.elf",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.8-sdk-src/garlic-savemgr.elf",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.12/garlic-savemgr.elf",
       "source": "https://github.com/earthonion/garlic-savemgr/releases",
-      "version": "202612250231-v2.0.8-sdk-src",
+      "version": "202612280238-v2.0.12",
       "category": "Utilities & Tools",
-      "checksum": "40fc6f798d6d0bd40901ddf65e000d697b3955082b5b9258abf38fc5b93e65f2",
+      "checksum": "5a85e5a2fa78b0bc8663d9c228fdd8274d6b49220b21c8439c1e124c2e4ac3cc",
       "icon_key": "garlic-savemgr"
     },
     {
@@ -126,23 +126,23 @@
     {
       "id": "ps5-dump-forge",
       "name": "PS5 Dump Forge",
-      "filename": "ps5-dump-forge-0.7.2-ps5.elf",
-      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.2/ps5-dump-forge-0.7.2-ps5.elf",
+      "filename": "ps5-dump-forge-0.7.3-ps5.elf",
+      "url": "https://github.com/quer3q/ps5-dump-forge/releases/download/v0.7.3/ps5-dump-forge-0.7.3-ps5.elf",
       "source": "https://github.com/quer3q/ps5-dump-forge/releases",
-      "version": "v0.7.2",
+      "version": "v0.7.3",
       "category": "Utilities & Tools",
-      "checksum": "43a309b0bd4494b31333f827d0f9442b49ad756e2beb5dede4d25400394bff14",
+      "checksum": "a68ceb3d5f9774c907e95bea5aff601c6c438669f9ebcdf4a7f7ddb1c1e914c8",
       "icon_key": "ps5-dump-forge"
     },
     {
       "id": "neoenabler",
       "name": "NeoEnabler",
       "filename": "neo-manager.elf",
-      "url": "https://github.com/gasb07/NeoEnabler/releases/download/v0.9.0-experimental/neo-manager.elf",
+      "url": "https://github.com/gasb07/NeoEnabler/releases/download/v0.9.0-experimental.2/neo-manager.elf",
       "source": "https://github.com/gasb07/NeoEnabler/releases",
-      "version": "v0.9.0-experimental",
+      "version": "v0.9.0-experimental.2",
       "category": "Utilities & Tools",
-      "checksum": "1b9074893cf3d2c08d8338946d2dd10f2f5f13f1711cdaa4d20aa53f2fbf304e",
+      "checksum": "d8fbbd997fe5b9cf63a6883d4123bbe8d6a330df6d8b8d5af0ed3d30f27fc156",
       "icon_key": "neoenabler"
     },
     {
@@ -181,12 +181,12 @@
     {
       "id": "ps5debug-ng",
       "name": "PS5Debug-NG",
-      "filename": "ps5debug-NG_v1.3.4.elf",
-      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.4/ps5debug-NG_v1.3.4.elf",
+      "filename": "ps5debug-NG_v1.3.5.elf",
+      "url": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.5/ps5debug-NG_v1.3.5.elf",
       "source": "https://github.com/Pharaoh2k/ps5debug-NG/releases",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "category": "Utilities & Tools",
-      "checksum": "befc55b6209ebb3b51b820fe251a6ac6f7fb60f93ec20b3bda9c63a2b37cdc9d",
+      "checksum": "a71392faca9a02439973f82daac72180f22a1bae1054b6f3d8dae81af22bddf1",
       "icon_key": "ps5debug-ng"
     },
     {
@@ -294,12 +294,12 @@
     {
       "id": "ps5-patchdl",
       "name": "PatchDL",
-      "filename": "patchdl_0.3.19.elf",
-      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.19/patchdl_0.3.19.elf",
+      "filename": "patchdl_0.3.20.elf",
+      "url": "https://github.com/knutwurst/ps5-patchdl/releases/download/v0.3.20/patchdl_0.3.20.elf",
       "source": "https://github.com/knutwurst/ps5-patchdl/releases",
-      "version": "v0.3.19",
+      "version": "v0.3.20",
       "category": "Utilities & Tools",
-      "checksum": "66b894fadfc2a9c29827b03a1121c2c552c60827f9dd2eaa6ede8a1af27d8c17",
+      "checksum": "8489503dbc0f66b966c6083bcec1803e66071834101c80d895334605ddb30cae",
       "description": "Downloads and installs official game updates from Sony's servers, controlled from a web page the PS5 serves. After sending it, open the address in the console notification (port 12880, for example http://<ps5-ip>:12880/) on a phone or computer. Firmware 1.00-13.60.",
       "icon_key": "ps5-patchdl"
     },
