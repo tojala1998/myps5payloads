@@ -60,12 +60,12 @@
     {
       "id": "ps5upload",
       "name": "PS5Upload",
-      "filename": "ps5upload-14.0.20.elf",
-      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.20/ps5upload-14.0.20.elf",
+      "filename": "ps5upload-14.0.21.elf",
+      "url": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.21/ps5upload-14.0.21.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "version": "v14.0.20",
+      "version": "v14.0.21",
       "category": "Utilities & Tools",
-      "checksum": "d9efdabdc67588c9b36e39859689a1963049617b3e25e66e797c536fe7b75b71",
+      "checksum": "390b682c869a2cb849260e53b3c6bfdb977c2f93f4eb5e91f9ef0eb4f804b9f4",
       "icon_key": "ps5upload"
     },
     {
@@ -105,22 +105,22 @@
       "id": "garlic-savemgr",
       "name": "Garlic Save Manager",
       "filename": "garlic-savemgr.elf",
-      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.13/garlic-savemgr.elf",
+      "url": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.16/garlic-savemgr.elf",
       "source": "https://github.com/earthonion/garlic-savemgr/releases",
-      "version": "202612301537-v2.0.13",
+      "version": "202612302335-v2.0.16",
       "category": "Utilities & Tools",
-      "checksum": "682c46328d98f1965b4af3ea5f4965e397de4ebc986dbb85fe6cc08492d19ac0",
+      "checksum": "de64d5e7fca2d226114f93bde49c82c81d44f5457fa943c449943ed86ced3c24",
       "icon_key": "garlic-savemgr"
     },
     {
       "id": "ps5-disk-space-analyzer",
       "name": "PS5 Disk Space Analyzer",
-      "filename": "disk-space-analyzer-v1.6.2.elf",
-      "url": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases/download/v1.6.2/disk-space-analyzer-v1.6.2.elf",
+      "filename": "disk-space-analyzer-v1.7.0.elf",
+      "url": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases/download/v1.7.0/disk-space-analyzer-v1.7.0.elf",
       "source": "https://github.com/igorwojda/ps5-disk-space-analyzer/releases",
-      "version": "v1.6.2",
+      "version": "v1.7.0",
       "category": "Utilities & Tools",
-      "checksum": "06d94faabf2bebde1b6fd4733ecdb2cdca488717228a92a9b70f09acd6a906fc",
+      "checksum": "fb2e7e7ce6a8a33ff8e1f86ba65748bfc52063c51b1ff4c80aadb94a8cd5923e",
       "icon_key": "ps5-disk-space-analyzer"
     },
     {
@@ -138,11 +138,11 @@
       "id": "neoenabler",
       "name": "NeoEnabler",
       "filename": "neo-manager.elf",
-      "url": "https://github.com/gasb07/NeoEnabler/releases/download/v0.9.0/neo-manager.elf",
+      "url": "https://github.com/gasb07/NeoEnabler/releases/download/v0.9.1/neo-manager.elf",
       "source": "https://github.com/gasb07/NeoEnabler/releases",
-      "version": "v0.9.0",
+      "version": "v0.9.1",
       "category": "Utilities & Tools",
-      "checksum": "08b313ebe5a0a74d65780c36e07c988d3d25b1069bba8f1addbfb2ea8a90bb63",
+      "checksum": "aabe30a0cbce533197b7b9fa7aef742f4faae50db445ba6def5fd1616cfc1300",
       "icon_key": "neoenabler"
     },
     {
